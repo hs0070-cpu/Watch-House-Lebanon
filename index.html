@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Watch House Lebanon | New, Used & Vintage Watches</title>
+    <meta
+      name="description"
+      content="Discover premium new, used, and vintage watches in Lebanon. Quality timepieces with trusted service and fast delivery."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="signup-overlay" id="signupOverlay">
+      <div class="signup-card">
+        <p class="eyebrow">Access required</p>
+        <h2>Sign up to enter Watch House Lebanon</h2>
+        <p>Enter your name and phone number to continue to the marketplace.</p>
+        <form id="signupForm" class="signup-form">
+          <input type="text" id="signupName" name="name" placeholder="Your full name" required />
+          <input type="tel" id="signupPhone" name="phone" placeholder="Phone number" required />
+          <button type="submit" class="btn btn-primary">Enter site</button>
+        </form>
+        <p id="signupMessage" class="signup-message"></p>
+      </div>
+    </div>
+
+    <div class="admin-overlay" id="adminOverlay" hidden>
+      <div class="admin-card">
+        <p class="eyebrow">🔐 Admin Access</p>
+        <h2 id="adminCardTitle">Set your admin password</h2>
+        <p id="adminCardDesc">Choose a secure password to access admin controls.</p>
+        <form id="adminForm" class="admin-form">
+          <input type="password" id="adminPassword" placeholder="Admin password" required />
+          <button type="submit" class="btn btn-primary" id="adminSubmitBtn">Set password</button>
+        </form>
+        <p id="adminMessage" onsubmit="return false;"></p> class="signup-message"></p>
+    
+      </div>
+    </div>
+
+    <div class="site-shell" id="siteShell">
+      <header class="hero">
+        <nav class="nav container">
+          <a href="#" class="brand">Watch House Lebanon</a>
+          <div class="nav-links">
+            <a href="#collections">Collections</a>
+            <a href="#about">About</a>
+            <a href="#marketplace">Marketplace</a>
+            <button id="adminToggleBtn" class="admin-toggle" title="Admin panel" hidden>⚙️</button>
+          </div>
+        </nav>
+
+        <div class="container hero-content">
+          <div>
+            <p class="eyebrow">Luxury timepieces, made easy</p>
+            <h1>Find your next watch in Lebanon.</h1>
+            <p class="hero-text">
+              Discover premium new, used, and vintage timepieces curated by passionate collectors.
+              Buy with confidence from verified sellers across Lebanon. Direct messaging, fair pricing, and flexible payment options included.
+            </p>
+            <div class="hero-actions">
+              <a href="#marketplace" class="btn btn-primary">Browse listings</a>
+              <a href="#contact" class="btn btn-secondary">Book a visit</a>
+            </div>
+            <ul class="hero-badges">
+              <li>Certified quality</li>
+              <li>Fast delivery in Lebanon</li>
+              <li>Flexible buying options</li>
+            </ul>
+          </div>
+          <div class="hero-card" aria-label="Featured watch showcase">
+            <div class="watch-face">
+              <span class="watch-mark"></span>
+              <span class="watch-mark two"></span>
+              <span class="watch-center"></span>
+            </div>
+            <h3>Featured Piece</h3>
+            <p>Automatic Stainless Steel Watch</p>
+            <strong>From $890</strong>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section id="collections" class="section container">
+          <div class="section-heading">
+            <p class="eyebrow">Our collections</p>
+            <h2>Choose the style that fits your story.</h2>
+          </div>
+
+          <div class="cards-grid">
+            <article class="card">
+              <div class="card-icon">⌚</div>
+              <h3>New Watches</h3>
+              <p>Modern designs with warranty, perfect for daily wear or special occasions.</p>
+              <a href="#marketplace">Inquire now</a>
+            </article>
+            <article class="card">
+              <div class="card-icon">🕰️</div>
+              <h3>Used Watches</h3>
+              <p>Well-kept pre-owned pieces offering great value and timeless appeal.</p>
+              <a href="#marketplace">View options</a>
+            </article>
+            <article class="card">
+              <div class="card-icon">⏳</div>
+              <h3>Vintage Watches</h3>
+              <p>Rare finds with heritage, character, and exceptional craftsmanship.</p>
+              <a href="#marketplace">Explore vintage</a>
+            </article>
+          </div>
+        </section>
+
+        <section id="about" class="section alt-section">
+          <div class="container about-grid">
+            <div>
+              <p class="eyebrow">Why collectors choose us</p>
+              <h2>Trusted watch sourcing with a personal touch.</h2>
+              <p>
+                We help clients in Lebanon discover watches that balance quality, design,
+                and value. From first-time buyers to passionate collectors, each piece is
+                selected with care and presented honestly.
+              </p>
+            </div>
+            <div class="info-box">
+              <h3>What you get</h3>
+              <ul>
+                <li>Detailed condition reports</li>
+                <li>Expert guidance on brands and models</li>
+                <li>Flexible payment and pickup options</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section container" id="marketplace">
+          <div class="section-heading">
+            <p class="eyebrow">Marketplace</p>
+            <h2>Discover watches. Message sellers. Make offers. Buy with confidence.</h2>
+          </div>
+
+          <div class="marketplace-layout">
+            <div class="marketplace-main">
+              <div class="marketplace-toolbar">
+                <input type="search" id="listingSearch" placeholder="🔍 Search by brand, model, or feature..." />
+                <select id="listingCategoryFilter">
+                  <option value="">All categories</option>
+                  <option>New</option>
+                  <option>Used</option>
+                  <option>Vintage</option>
+                  <option>Accessories</option>
+                </select>
+                <select id="listingSortFilter">
+                  <option value="newest">Newest first</option>
+                  <option value="price-low">Price: Low to high</option>
+                  <option value="price-high">Price: High to low</option>
+                </select>
+                <button type="button" class="btn btn-secondary small" id="clearFiltersBtn">✕ Reset</button>
+                <p id="listingCount" class="cart-summary"></p>
+              </div>
+
+              <div id="listingFeed" class="listing-feed"></div>
+
+              <form id="listingForm" class="listing-form">
+                <h3>Post a watch for sale</h3>
+                <div class="form-grid">
+                  <label>
+                    Your name
+                    <input type="text" name="sellerName" placeholder="Your full name" required />
+                    <span class="field-tiny">This is how buyers will see you</span>
+                  </label>
+                  <label>
+                    Phone or WhatsApp
+                    <input type="text" name="sellerPhone" placeholder="+961..." required />
+                    <span class="field-tiny">Buyers will contact you here directly</span>
+                  </label>
+                  <label>
+                    Title
+                    <input type="text" name="title" placeholder="e.g., Rolex Oyster Perpetual" required />
+                    <span class="field-tiny">Be specific—brand, model, and key details</span>
+                  </label>
+                  <label>
+                    Category
+                    <select name="category" required>
+                      <option value="">Select category</option>
+                      <option>New</option>
+                      <option>Used</option>
+                      <option>Vintage</option>
+                      <option>Accessories</option>
+                    </select>
+                  </label>
+                  <label>
+                    Brand
+                    <input type="text" name="brand" placeholder="e.g., Omega" required />
+                  </label>
+                  <label>
+                    Model
+                    <input type="text" name="model" placeholder="e.g., Seamaster" required />
+                  </label>
+                  <label>
+                    Price (USD)
+                    <input type="number" name="price" placeholder="1200" required />
+                    <span class="field-tiny">Buyers can see if you accept offers</span>
+                  </label>
+                  <label>
+                    Location
+                    <input type="text" name="location" placeholder="e.g., Beirut" required />
+                    <span class="field-tiny">Where can the buyer pick up or meet?</span>
+                  </label>
+                </div>
+                <label>
+                  Condition
+                  <select name="condition">
+                    <option value="Excellent">Excellent — Pristine, like new</option>
+                    <option value="Very good">Very good — Minor wear only</option>
+                    <option value="Good">Good — Normal wear, fully functional</option>
+                    <option value="Fair">Fair — Signs of use, still excellent function</option>
+                  </select>
+                </label>
+                <label>
+                  Payment methods you accept
+                  <input type="text" name="paymentMethods" placeholder="e.g., Cash, bank transfer, Wise" />
+                  <span class="field-tiny">Offer multiple methods—more buyers will engage</span>
+                </label>
+                <label class="checkbox-row">
+                  <input type="checkbox" name="negotiable" />
+                  <span>I'm open to fair offers on the price</span>
+                </label>
+                <label>
+                  Full description
+                  <textarea name="details" rows="4" placeholder="Tell the story of this watch. Include: condition (scratches, functionality), box/papers included, service history, why you're selling, and any other details that build confidence."></textarea>
+                  <span class="field-tiny">Detailed descriptions get more inquiries. Paint a complete picture.</span>
+                </label>
+                <button type="submit" class="btn btn-primary">✓ Publish listing</button>
+                <p id="listingFormMessage" class="form-message" aria-live="polite"></p>
+              </form>
+            </div>
+
+            <aside class="cart-panel">
+              <h3>Cart</h3>
+              <div id="cartItems" class="cart-items"></div>
+              <p id="cartSummary" class="cart-summary">Your cart is empty.</p>
+              <button type="button" class="btn btn-primary" id="checkoutBtn">Request checkout</button>
+              <p id="checkoutMessage" class="form-message" aria-live="polite"></p>
+            </aside>
+          </div>
+        </section>
+      </main>
+
+      <footer id="contact" class="footer">
+        <div class="container footer-content">
+          <div>
+            <h3>Watch House Lebanon</h3>
+            <p>New, used, and vintage watches for Beirut and all of Lebanon.</p>
+          </div>
+          <div>
+            <h4>Contact</h4>
+            <p><a href="https://wa.me/96171217207" target="_blank" rel="noopener noreferrer">WhatsApp: +961 71 217 207</a></p>
+            <p>Email: hello@timelesslebanon.com</p>
+          </div>
+        </div>
+      </footer>
+
+      <div class="modal-overlay" id="listingModal" hidden>
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+          <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close details">×</button>
+          <div id="modalContent"></div>
+        </div>
+      </div>
+
+      <div class="admin-panel" id="adminPanel" hidden>
+        <div class="admin-header">
+          <h2>Admin Dashboard</h2>
+          <button type="button" id="closeAdminBtn" class="close-btn">×</button>
+        </div>
+        <div class="admin-content">
+          <div class="admin-tabs">
+            <button class="admin-tab-btn active" data-tab="listings">📋 Listings</button>
+            <button class="admin-tab-btn" data-tab="settings">⚙️ Settings</button>
+            <button class="admin-tab-btn" data-tab="logout">🚪 Logout</button>
+          </div>
+          <div class="admin-tab-content" id="listingsTab" data-content="listings">
+            <h3>Manage Listings</h3>
+            <div id="adminListingsList" class="admin-listings-list"></div>
+          </div>
+          <div class="admin-tab-content" id="settingsTab" data-content="settings" hidden>
+            <h3>Site Settings</h3>
+            <label>
+              Site title
+              <input type="text" id="siteTitle" placeholder="Watch House Lebanon" />
+            </label>
+            <label>
+              Site description
+              <textarea id="siteDescription" rows="3" placeholder="Enter site description"></textarea>
+            </label>
+            <label>
+              Marketplace heading
+              <input type="text" id="marketplaceHeading" placeholder="Discover watches. Message sellers. Make offers. Buy with confidence." />
+            </label>
+            <button type="button" class="btn btn-primary" id="saveSiteSettingsBtn">✓ Save settings</button>
+            <p id="settingsMessage" class="form-message"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
